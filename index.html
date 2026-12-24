@@ -4,301 +4,284 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mini Blog App - M9 A2</title>
+
+  <!-- Local Bootstrap CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+
+  <!-- Local Font Awesome -->
+  <link rel="stylesheet" href="fontawesome/css/all.min.css" />
+
+  <!-- Optional custom stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
   <style>
-    :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --danger: #dc2626;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 20px;
+      background-color: #f4f6f9;
     }
-
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 30px;
-      padding: 20px;
-      background: var(--card);
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    }
-
-    header h1 {
-      color: var(--primary);
-      margin-bottom: 5px;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .card {
-      background: var(--card);
-      padding: 24px;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-      margin-bottom: 24px;
-    }
-
-    .card h2 {
-      margin-bottom: 16px;
-      font-size: 1.25rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 0.9rem;
-    }
-
-    input[type="text"],
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input[type="text"]:focus,
-    textarea:focus {
-      border-color: var(--primary);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 110px;
-    }
-
-    button {
-      background-color: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-
-    button:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .btn-delete {
-      background-color: var(--danger);
-      padding: 6px 12px;
-      font-size: 0.85rem;
-    }
-
-    .btn-delete:hover {
-      background-color: #b91c1c;
-    }
-
-    .post {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 16px;
-      background: #fafafa;
-    }
-
-    .post:last-child {
-      margin-bottom: 0;
-    }
-
-    .post-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .post-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .post-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
     .post-content {
-      color: #374151;
       white-space: pre-wrap;
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 20px 0;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 30px;
-      font-size: 0.85rem;
-      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Mini Blog App</h1>
-      <p>Module 9 • Assignment 2 (Create, Read &amp; Delete Posts)</p>
-    </header>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4">
+    <div class="container">
+      <a class="navbar-brand font-weight-bold" href="#">
+        <i class="fas fa-blog mr-2"></i>Mini Blog App
+      </a>
+      <span class="navbar-text text-white-50 small">
+        IT Varsity &bull; Module 9, Assessment 2
+      </span>
+    </div>
+  </nav>
 
-    <!-- Create Post Form -->
-    <section class="card">
-      <h2>Create a New Post</h2>
-      <form id="blog-form">
-        <div class="form-group">
-          <label for="title">Post Title</label>
-          <input type="text" id="title" placeholder="Enter your blog title..." required />
-        </div>
+  <main class="container" style="max-width: 850px;">
+    <!-- Create / Edit Post Form -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-header bg-white py-3">
+        <h5 class="mb-0" id="form-heading">
+          <i class="fas fa-pen-square text-primary mr-2"></i>Create a New Post
+        </h5>
+      </div>
+      <div class="card-body">
+        <form id="blog-form">
+          <input type="hidden" id="edit-id" />
 
-        <div class="form-group">
-          <label for="author">Author</label>
-          <input type="text" id="author" placeholder="Your name" required />
-        </div>
+          <div class="form-row">
+            <div class="form-group col-md-7">
+              <label for="title" class="font-weight-bold">Post Title</label>
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                placeholder="Enter your blog title..."
+                required
+              />
+            </div>
+            <div class="form-group col-md-5">
+              <label for="author" class="font-weight-bold">Author</label>
+              <input
+                type="text"
+                class="form-control"
+                id="author"
+                placeholder="Your name"
+                required
+              />
+            </div>
+          </div>
 
-        <div class="form-group">
-          <label for="content">Content</label>
-          <textarea id="content" placeholder="Write your blog post here..." required></textarea>
-        </div>
+          <div class="form-group">
+            <label for="content" class="font-weight-bold">Content</label>
+            <textarea
+              class="form-control"
+              id="content"
+              rows="4"
+              placeholder="Write your blog post here..."
+              required
+            ></textarea>
+          </div>
 
-        <button type="submit">Publish Post</button>
-      </form>
-    </section>
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            <i class="fas fa-paper-plane mr-1"></i>Publish Post
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-secondary d-none ml-2"
+            id="cancel-edit-btn"
+          >
+            <i class="fas fa-times mr-1"></i>Cancel
+          </button>
+        </form>
+      </div>
+    </div>
 
-    <!-- Blog Posts List -->
-    <section class="card">
-      <h2>Recent Posts</h2>
-      <div id="posts-container"></div>
-    </section>
+    <!-- Posts Section Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="mb-0 font-weight-bold">
+        <i class="fas fa-newspaper text-primary mr-2"></i>Recent Posts
+      </h5>
+      <span class="badge badge-primary badge-pill px-3 py-2" id="post-count">0 Posts</span>
+    </div>
 
-    <footer>
-      &copy; 2026 Mini Blog App | Built with HTML, CSS &amp; JavaScript
-    </footer>
-  </div>
+    <!-- Posts Container -->
+    <div id="posts-container"></div>
+  </main>
+
+  <footer class="text-center text-muted py-4 mt-4 small">
+    &copy; 2026 Mini Blog App &bull; Local Bootstrap, jQuery &amp; Font Awesome
+  </footer>
+
+  <!-- Local jQuery & Bootstrap Bundle (matches your js/ folder) -->
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
 
   <script>
-    const blogForm = document.getElementById("blog-form");
-    const titleInput = document.getElementById("title");
-    const authorInput = document.getElementById("author");
-    const contentInput = document.getElementById("content");
-    const postsContainer = document.getElementById("posts-container");
+    $(document).ready(function () {
+      const STORAGE_KEY = "miniBlogPosts";
 
-    // Load saved posts from localStorage or use a sample post
-    let posts = JSON.parse(localStorage.getItem("miniBlogPosts")) || [
-      {
-        id: Date.now(),
-        title: "Welcome to My Mini Blog",
-        author: "Admin",
-        date: new Date().toLocaleDateString(),
-        content: "This is a sample post. Use the form above to add your own blog entries!"
-      }
-    ];
+      let posts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+        {
+          id: Date.now(),
+          title: "Welcome to My Mini Blog",
+          author: "Admin",
+          date: new Date().toLocaleDateString(),
+          content: "Sample post wired to your local css/, fontawesome/, and js/ folders."
+        }
+      ];
 
-    function savePosts() {
-      localStorage.setItem("miniBlogPosts", JSON.stringify(posts));
-    }
-
-    function escapeHTML(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function renderPosts() {
-      postsContainer.innerHTML = "";
-
-      if (posts.length === 0) {
-        postsContainer.innerHTML = `<p class="empty-state">No blog posts yet. Write your first one above!</p>`;
-        return;
+      function savePosts() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
       }
 
-      posts.forEach((post) => {
-        const postEl = document.createElement("article");
-        postEl.className = "post";
-        postEl.innerHTML = `
-          <div class="post-header">
-            <div>
-              <div class="post-title">${escapeHTML(post.title)}</div>
-              <div class="post-meta">By ${escapeHTML(post.author)} • ${escapeHTML(post.date)}</div>
+      function escapeHTML(str) {
+        return $("<div>").text(str).html();
+      }
+
+      function renderPosts() {
+        const $container = $("#posts-container");
+        $container.empty();
+
+        $("#post-count").text(
+          posts.length + (posts.length === 1 ? " Post" : " Posts")
+        );
+
+        if (posts.length === 0) {
+          $container.html(`
+            <div class="card border-0 shadow-sm text-center py-5 text-muted">
+              <div class="card-body">
+                <i class="far fa-folder-open fa-2x mb-2"></i>
+                <p class="mb-0">No blog posts yet. Write your first one above!</p>
+              </div>
             </div>
-            <button class="btn-delete" onclick="deletePost(${post.id})">Delete</button>
-          </div>
-          <div class="post-content">${escapeHTML(post.content)}</div>
-        `;
-        postsContainer.appendChild(postEl);
+          `);
+          return;
+        }
+
+        posts.forEach(function (post) {
+          const cardHtml = `
+            <div class="card border-0 shadow-sm mb-3">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h5 class="card-title mb-1 font-weight-bold">${escapeHTML(post.title)}</h5>
+                    <p class="text-muted small mb-2">
+                      <i class="fas fa-user mr-1"></i>${escapeHTML(post.author)}
+                      <span class="mx-2">&bull;</span>
+                      <i class="far fa-calendar mr-1"></i>${escapeHTML(post.date)}
+                    </p>
+                  </div>
+                  <div class="btn-group btn-group-sm" role="group">
+                    <button
+                      type="button"
+                      class="btn btn-outline-primary btn-edit"
+                      data-id="${post.id}"
+                      title="Edit Post"
+                    >
+                      <i class="fas fa-pen"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-outline-danger btn-delete"
+                      data-id="${post.id}"
+                      title="Delete Post"
+                    >
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+                <p class="card-text post-content mb-0">${escapeHTML(post.content)}</p>
+              </div>
+            </div>
+          `;
+          $container.append(cardHtml);
+        });
+      }
+
+      function resetForm() {
+        $("#blog-form")[0].reset();
+        $("#edit-id").val("");
+        $("#form-heading").html(
+          '<i class="fas fa-pen-square text-primary mr-2"></i>Create a New Post'
+        );
+        $("#submit-btn").html(
+          '<i class="fas fa-paper-plane mr-1"></i>Publish Post'
+        );
+        $("#cancel-edit-btn").addClass("d-none");
+      }
+
+      $("#blog-form").on("submit", function (e) {
+        e.preventDefault();
+
+        const editId = $("#edit-id").val();
+        const title = $("#title").val().trim();
+        const author = $("#author").val().trim();
+        const content = $("#content").val().trim();
+
+        if (!title || !author || !content) return;
+
+        if (editId) {
+          const index = posts.findIndex((p) => p.id === Number(editId));
+          if (index !== -1) {
+            posts[index].title = title;
+            posts[index].author = author;
+            posts[index].content = content;
+          }
+        } else {
+          posts.unshift({
+            id: Date.now(),
+            title: title,
+            author: author,
+            date: new Date().toLocaleDateString(),
+            content: content
+          });
+        }
+
+        savePosts();
+        renderPosts();
+        resetForm();
       });
-    }
 
-    function deletePost(id) {
-      posts = posts.filter((post) => post.id !== id);
-      savePosts();
+      $("#posts-container").on("click", ".btn-edit", function () {
+        const id = Number($(this).data("id"));
+        const post = posts.find((p) => p.id === id);
+        if (!post) return;
+
+        $("#edit-id").val(post.id);
+        $("#title").val(post.title);
+        $("#author").val(post.author);
+        $("#content").val(post.content);
+
+        $("#form-heading").html(
+          '<i class="fas fa-pen text-warning mr-2"></i>Edit Post'
+        );
+        $("#submit-btn").html(
+          '<i class="fas fa-save mr-1"></i>Save Changes'
+        );
+        $("#cancel-edit-btn").removeClass("d-none");
+
+        $("html, body").animate({ scrollTop: 0 }, 200);
+      });
+
+      $("#cancel-edit-btn").on("click", function () {
+        resetForm();
+      });
+
+      $("#posts-container").on("click", ".btn-delete", function () {
+        const id = Number($(this).data("id"));
+        posts = posts.filter((p) => p.id !== id);
+        savePosts();
+        renderPosts();
+
+        if (Number($("#edit-id").val()) === id) {
+          resetForm();
+        }
+      });
+
       renderPosts();
-    }
-
-    blogForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const newPost = {
-        id: Date.now(),
-        title: titleInput.value.trim(),
-        author: authorInput.value.trim(),
-        date: new Date().toLocaleDateString(),
-        content: contentInput.value.trim()
-      };
-
-      if (!newPost.title || !newPost.author || !newPost.content) return;
-
-      posts.unshift(newPost);
-      savePosts();
-      renderPosts();
-      blogForm.reset();
     });
-
-    // Initial render
-    renderPosts();
   </script>
 </body>
 </html>
+   
+     
