@@ -57,16 +57,35 @@ main {
   box-shadow: 0 0.75rem 1.5rem rgba(13, 110, 253, 0.08) !important;
 }
 
+.avatar-wrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+
 .team-avatar,
 .team-avatar-fallback {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  object-fit: cover;
   border: 3px solid rgba(13, 110, 253, 0.2);
 }
 
+.team-avatar {
+  display: none;
+  object-fit: cover;
+}
+
+.team-avatar.is-loaded {
+  display: block;
+}
+
+.team-avatar.is-loaded + .team-avatar-fallback {
+  display: none;
+}
+
 .team-avatar-fallback {
+  display: flex;
   background-color: var(--blog-primary);
   color: #ffffff;
   font-weight: 700;
