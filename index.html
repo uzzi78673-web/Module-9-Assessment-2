@@ -88,6 +88,7 @@
       const API_BASE = "https://mysite.itvarsity.org/api/mini-blog/";
       let currentFilter = "all";
       let allPostsCache = [];
+      let latestPostsCache = [];
 
       const localImages = [
         "images/post1.jpeg",
@@ -102,11 +103,19 @@
         "images/post10.jpeg"
       ];
 
+      const latestImages = [
+        "images/latest1.jpeg",
+        "images/latest2.jpeg",
+        "images/latest3.jpeg",
+        "images/latest4.jpeg",
+        "images/latest5.jpeg"
+      ];
+
       const fallbackPosts = [
         {
           id: "1",
           title: "Sunt Aut Facere",
-          date: "Jun. 10, 2020",
+          date: "Mar. 14, 2024",
           views: 640,
           image: "images/post1.jpeg",
           summary: "quia et suscipit suscipit recusandae consequuntur expedita et cum reprehenderit molestiae ut ut quas totam nostrum rerum est autem sunt rem eveniet architecto"
@@ -114,7 +123,7 @@
         {
           id: "2",
           title: "Qui Est Esse",
-          date: "Jun. 10, 2020",
+          date: "Apr. 22, 2024",
           views: 490,
           image: "images/post2.jpeg",
           summary: "est rerum tempore vitae sequi sint nihil reprehenderit dolor beatae ea dolores neque fugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis qui aperiam non debitis possimus qui neque nisi nulla"
@@ -122,7 +131,7 @@
         {
           id: "3",
           title: "Ea Molestias Quasi",
-          date: "Jun. 9, 2020",
+          date: "May 09, 2024",
           views: 530,
           image: "images/post3.jpeg",
           summary: "et iusto sed quo iure voluptatem occaecati omnis eligendi aut ad voluptatem doloribus vel accusantium quis pariatur molestiae porro eius odio et labore et velit aut"
@@ -130,7 +139,7 @@
         {
           id: "4",
           title: "Eum Et Est Occaecati",
-          date: "Jun. 8, 2020",
+          date: "Jul. 18, 2024",
           views: 310,
           image: "images/post4.jpeg",
           summary: "ullam et saepe reiciendis voluptatem adipisci sit amet autem assumenda provident rerum culpa quis hic commodi nesciunt rem tenetur doloremque ipsam iure quis sunt voluptatem rerum illo velit"
@@ -138,7 +147,7 @@
         {
           id: "5",
           title: "Nesciunt Quas Odio",
-          date: "Jun. 7, 2020",
+          date: "Aug. 30, 2024",
           views: 420,
           image: "images/post5.jpeg",
           summary: "repudiandae veniam quaerat sunt sed alias aut fugiat sit autem sed est voluptatem omnis possimus esse voluptatibus quis est aut tenetur dolor neque"
@@ -146,7 +155,7 @@
         {
           id: "6",
           title: "Dolorem Eum Magni",
-          date: "Jun. 6, 2020",
+          date: "Oct. 11, 2024",
           views: 380,
           image: "images/post6.jpeg",
           summary: "ut aspernatur corporis harum nihil quis provident sequi mollitia nobis aliquid molestiae perspiciatis et ea nemo ab reprehenderit accusantium quas voluptate dolores velit et doloremque molestiae"
@@ -154,7 +163,7 @@
         {
           id: "7",
           title: "Magnam Facilis Autem",
-          date: "Jun. 5, 2020",
+          date: "Jan. 25, 2025",
           views: 590,
           image: "images/post7.jpeg",
           summary: "dolore placeat quibusdam ea quo vitae magni quis enim qui quis quo nemo aut saepe quidem repellat excepturi ut quia sunt ut sequi eos ea sed quas"
@@ -162,7 +171,7 @@
         {
           id: "8",
           title: "Dolorem Dolore Est",
-          date: "Jun. 4, 2020",
+          date: "Apr. 03, 2025",
           views: 275,
           image: "images/post8.jpeg",
           summary: "dignissimos aperiam dolorem qui eum facilis quibusdam animi sint suscipit qui sint possimus cum quaerat magni maiores excepturi ipsam ut commodi dolor voluptatum modi aut vitae"
@@ -170,7 +179,7 @@
         {
           id: "9",
           title: "Optio Molestias Id",
-          date: "Jun. 3, 2020",
+          date: "Jul. 19, 2025",
           views: 460,
           image: "images/post9.jpeg",
           summary: "quo et expedita modi cum officia vel magni doloribus qui repudiandae vero nisi sit quos veniam quod sed accusamus veritatis error"
@@ -178,10 +187,53 @@
         {
           id: "10",
           title: "Et Ea Vero Quia",
-          date: "Jun. 2, 2020",
+          date: "Nov. 07, 2025",
           views: 345,
           image: "images/post10.jpeg",
           summary: "delectus reiciendis molestiae occaecati non minima eveniet qui voluptatibus accusamus in eum beatae sit eius qui molestias perturbati"
+        }
+      ];
+
+      const fallbackLatestPosts = [
+        {
+          id: "latest-1",
+          title: "Fresh Morning Dispatch",
+          date: "Dec. 24, 2026",
+          views: 210,
+          image: "images/latest1.jpeg",
+          summary: "new front-end notes and quick layout checks before shipping the latest build"
+        },
+        {
+          id: "latest-2",
+          title: "UI Grid Refinements",
+          date: "Dec. 18, 2026",
+          views: 185,
+          image: "images/latest2.jpeg",
+          summary: "tighter spacing across cards with clean borders and responsive image framing"
+        },
+        {
+          id: "latest-3",
+          title: "Asset Naming Checklist",
+          date: "Dec. 12, 2026",
+          views: 150,
+          image: "images/latest3.jpeg",
+          summary: "lowercase filenames and matching extensions prevent broken paths on static hosts"
+        },
+        {
+          id: "latest-4",
+          title: "Filter State Notes",
+          date: "Dec. 04, 2026",
+          views: 195,
+          image: "images/latest4.jpeg",
+          summary: "switching between latest, all, and popular keeps the active indicator clear"
+        },
+        {
+          id: "latest-5",
+          title: "Release Wrap-Up",
+          date: "Nov. 28, 2026",
+          views: 230,
+          image: "images/latest5.jpeg",
+          summary: "final pass over console logs, fallbacks, and scrolling feed alignment"
         }
       ];
 
@@ -200,20 +252,35 @@
         return raw;
       }
 
-      function normalizePosts(raw) {
+      function pickRandomPosts(list, count) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy.slice(0, Math.min(count, copy.length));
+      }
+
+      function normalizePosts(raw, mode) {
+        const isLatestMode = mode === "latest";
+        const sourceFallback = isLatestMode ? fallbackLatestPosts : fallbackPosts;
+        const sourceImages = isLatestMode ? latestImages : localImages;
+
         const parsed = parseResponse(raw);
         const list = Array.isArray(parsed)
           ? parsed
           : (parsed && Array.isArray(parsed.posts) ? parsed.posts : []);
 
         return list.map(function (item, idx) {
-          const fallback = fallbackPosts[idx % fallbackPosts.length];
+          const fallback = sourceFallback[idx % sourceFallback.length];
           return {
-            id: item.id || idx + 1,
+            id: item.id || (isLatestMode ? `latest-${idx + 1}` : idx + 1),
             title: item.title || item.post_title || fallback.title,
-            date: item.date || item.publish_date || fallback.date,
+            date: fallback.date,
             views: Number(item.views || item.likes || fallback.views),
-            image: localImages[idx % localImages.length],
+            image: sourceImages[idx % sourceImages.length],
             summary: item.summary || item.content || item.body || fallback.summary
           };
         });
@@ -269,11 +336,6 @@
       }
 
       function applyFilter(posts, filter) {
-        if (filter === "latest") {
-          return posts.slice().sort(function (a, b) {
-            return String(b.date).localeCompare(String(a.date));
-          });
-        }
         if (filter === "popular") {
           return posts.slice().sort(function (a, b) {
             return b.views - a.views;
@@ -284,7 +346,9 @@
 
       function fetchPosts(filter) {
         currentFilter = filter || "all";
-        $("#feed-status").text("Loading posts...");
+        const isLatest = currentFilter === "latest";
+
+        $("#feed-status").text(isLatest ? "Loading latest posts..." : "Loading posts...");
         $("#posts-container").html(`
           <div class="text-center py-4 text-muted">
             <i class="fas fa-spinner fa-spin fa-2x mb-2"></i>
@@ -292,9 +356,9 @@
           </div>
         `);
 
-        const endpoint = currentFilter === "all"
-          ? `${API_BASE}get-posts/`
-          : `${API_BASE}get-posts/?category=${encodeURIComponent(currentFilter)}`;
+        const endpoint = isLatest
+          ? `${API_BASE}get-posts/?category=latest`
+          : `${API_BASE}get-posts/`;
 
         $.ajax({
           url: endpoint,
@@ -302,15 +366,29 @@
           timeout: 4000
         })
           .done(function (data) {
-            const normalized = normalizePosts(data);
-            allPostsCache = normalized.length ? normalized : fallbackPosts;
-            $("#feed-status").text(normalized.length ? "Live feed" : "Local posts");
-            renderPostTemplate(applyFilter(allPostsCache, currentFilter));
+            if (isLatest) {
+              const normalizedLatest = normalizePosts(data, "latest");
+              const pool = normalizedLatest.length ? normalizedLatest : fallbackLatestPosts;
+              latestPostsCache = pickRandomPosts(pool, 5);
+              $("#feed-status").text(normalizedLatest.length ? "Latest feed (random)" : "Local latest (random)");
+              renderPostTemplate(latestPostsCache);
+            } else {
+              const normalizedAll = normalizePosts(data, "all").slice(0, 10);
+              allPostsCache = normalizedAll.length ? normalizedAll : fallbackPosts;
+              $("#feed-status").text(normalizedAll.length ? "Live feed" : "Local posts");
+              renderPostTemplate(applyFilter(allPostsCache, currentFilter));
+            }
           })
           .fail(function () {
-            allPostsCache = fallbackPosts;
-            $("#feed-status").text("Local posts");
-            renderPostTemplate(applyFilter(allPostsCache, currentFilter));
+            if (isLatest) {
+              latestPostsCache = pickRandomPosts(fallbackLatestPosts, 5);
+              $("#feed-status").text("Local latest (random)");
+              renderPostTemplate(latestPostsCache);
+            } else {
+              allPostsCache = fallbackPosts;
+              $("#feed-status").text("Local posts");
+              renderPostTemplate(applyFilter(allPostsCache, currentFilter));
+            }
           });
       }
 
