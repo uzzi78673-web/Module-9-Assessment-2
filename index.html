@@ -105,7 +105,12 @@
     <div class="container">&copy; 2026 Mini Blog</div>
   </footer>
 
-  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/jquery%20v4.1.0"></script>
+  <script>
+    if (!window.jQuery) {
+      document.write('<script src="https://code.jquery.com/jquery-3.7.1.min.js"><\/script>');
+    }
+  </script>
   <script src="js/bootstrap.bundle.min.js"></script>
 
   <script>
