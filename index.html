@@ -69,36 +69,6 @@
     </div>
 
     <div id="posts-container"></div>
-
-    <!-- 10 Image Buttons Below Posts -->
-    <section class="image-buttons-panel mt-4 pt-3 border-top" id="image-buttons-section">
-      <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
-        <h2 class="h6 font-weight-bold mb-1">
-          <i class="fas fa-images mr-1"></i>Media Gallery (10 Images)
-        </h2>
-        <button type="button" class="btn btn-sm btn-outline-secondary" id="clear-preview-btn" style="display:none;">
-          Clear Preview
-        </button>
-      </div>
-
-      <div class="d-flex flex-wrap mb-3" id="image-buttons">
-        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/mini-blog-logo.png" data-label="mini-blog-logo.png">1. Logo</button>
-        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/andile.jpg" data-label="andile.jpg">2. Andile</button>
-        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/bob.jpg" data-label="bob.jpg">3. Bob</button>
-        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/dave.jpg" data-label="dave.jpg">4. Dave</button>
-        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/jane.jpg" data-label="jane.jpg">5. Jane</button>
-        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/john.jpg" data-label="john.jpg">6. John</button>
-        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/lee.jpg" data-label="lee.jpg">7. Lee</button>
-        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/lungi.jpg" data-label="lungi.jpg">8. Lungi</button>
-        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/sally.jpg" data-label="sally.jpg">9. Sally</button>
-        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/thandi.jpg" data-label="thandi.jpg">10. Thandi</button>
-      </div>
-
-      <div class="card border shadow-sm p-3 text-center" id="image-preview-card" style="display:none;">
-        <img src="" alt="Selected preview" id="image-preview-img" class="img-fluid mx-auto rounded mb-2" style="max-height: 320px; object-fit: contain;" />
-        <div class="small text-muted" id="image-preview-label"></div>
-      </div>
-    </section>
   </main>
 
   <footer class="py-4 text-center text-muted small border-top bg-white">
@@ -119,42 +89,99 @@
       let currentFilter = "all";
       let allPostsCache = [];
 
+      const localImages = [
+        "images/post1.jpeg",
+        "images/post2.jpeg",
+        "images/post3.jpeg",
+        "images/post4.jpeg",
+        "images/post5.jpeg",
+        "images/post6.jpeg",
+        "images/post7.jpeg",
+        "images/post8.jpeg",
+        "images/post9.jpeg",
+        "images/post10.jpeg"
+      ];
+
       const fallbackPosts = [
         {
           id: "1",
           title: "Sunt Aut Facere",
-          author: "Thandi",
-          date: "2026-12-23",
+          date: "Jun. 10, 2020",
           views: 640,
-          image: "images/thandi.jpg",
-          summary: "Architectural light, clean typography, and balanced grids keep editorial layouts readable."
+          image: "images/post1.jpeg",
+          summary: "quia et suscipit suscipit recusandae consequuntur expedita et cum reprehenderit molestiae ut ut quas totam nostrum rerum est autem sunt rem eveniet architecto"
         },
         {
           id: "2",
           title: "Qui Est Esse",
-          author: "John",
-          date: "2026-12-21",
+          date: "Jun. 10, 2020",
           views: 490,
-          image: "images/john.jpg",
-          summary: "Practical notes on structuring responsive components without overcomplicating stylesheets."
+          image: "images/post2.jpeg",
+          summary: "est rerum tempore vitae sequi sint nihil reprehenderit dolor beatae ea dolores neque fugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis qui aperiam non debitis possimus qui neque nisi nulla"
         },
         {
           id: "3",
           title: "Ea Molestias Quasi",
-          author: "Sally",
-          date: "2026-12-19",
+          date: "Jun. 9, 2020",
           views: 530,
-          image: "images/sally.jpg",
-          summary: "Design systems work best when spacing, borders, and active states stay consistent."
+          image: "images/post3.jpeg",
+          summary: "et iusto sed quo iure voluptatem occaecati omnis eligendi aut ad voluptatem doloribus vel accusantium quis pariatur molestiae porro eius odio et labore et velit aut"
         },
         {
           id: "4",
           title: "Eum Et Est Occaecati",
-          author: "Andile",
-          date: "2026-12-17",
+          date: "Jun. 8, 2020",
           views: 310,
-          image: "images/andile.jpg",
-          summary: "Fallback handlers prevent broken feeds when an external API times out or changes schema."
+          image: "images/post4.jpeg",
+          summary: "ullam et saepe reiciendis voluptatem adipisci sit amet autem assumenda provident rerum culpa quis hic commodi nesciunt rem tenetur doloremque ipsam iure quis sunt voluptatem rerum illo velit"
+        },
+        {
+          id: "5",
+          title: "Nesciunt Quas Odio",
+          date: "Jun. 7, 2020",
+          views: 420,
+          image: "images/post5.jpeg",
+          summary: "repudiandae veniam quaerat sunt sed alias aut fugiat sit autem sed est voluptatem omnis possimus esse voluptatibus quis est aut tenetur dolor neque"
+        },
+        {
+          id: "6",
+          title: "Dolorem Eum Magni",
+          date: "Jun. 6, 2020",
+          views: 380,
+          image: "images/post6.jpeg",
+          summary: "ut aspernatur corporis harum nihil quis provident sequi mollitia nobis aliquid molestiae perspiciatis et ea nemo ab reprehenderit accusantium quas voluptate dolores velit et doloremque molestiae"
+        },
+        {
+          id: "7",
+          title: "Magnam Facilis Autem",
+          date: "Jun. 5, 2020",
+          views: 590,
+          image: "images/post7.jpeg",
+          summary: "dolore placeat quibusdam ea quo vitae magni quis enim qui quis quo nemo aut saepe quidem repellat excepturi ut quia sunt ut sequi eos ea sed quas"
+        },
+        {
+          id: "8",
+          title: "Dolorem Dolore Est",
+          date: "Jun. 4, 2020",
+          views: 275,
+          image: "images/post8.jpeg",
+          summary: "dignissimos aperiam dolorem qui eum facilis quibusdam animi sint suscipit qui sint possimus cum quaerat magni maiores excepturi ipsam ut commodi dolor voluptatum modi aut vitae"
+        },
+        {
+          id: "9",
+          title: "Optio Molestias Id",
+          date: "Jun. 3, 2020",
+          views: 460,
+          image: "images/post9.jpeg",
+          summary: "quo et expedita modi cum officia vel magni doloribus qui repudiandae vero nisi sit quos veniam quod sed accusamus veritatis error"
+        },
+        {
+          id: "10",
+          title: "Et Ea Vero Quia",
+          date: "Jun. 2, 2020",
+          views: 345,
+          image: "images/post10.jpeg",
+          summary: "delectus reiciendis molestiae occaecati non minima eveniet qui voluptatibus accusamus in eum beatae sit eius qui molestias perturbati"
         }
       ];
 
@@ -179,32 +206,15 @@
           ? parsed
           : (parsed && Array.isArray(parsed.posts) ? parsed.posts : []);
 
-        const localImages = [
-          "images/andile.jpg",
-          "images/bob.jpg",
-          "images/dave.jpg",
-          "images/jane.jpg",
-          "images/john.jpg",
-          "images/lee.jpg",
-          "images/lungi.jpg",
-          "images/sally.jpg",
-          "images/thandi.jpg"
-        ];
-
         return list.map(function (item, idx) {
-          const rawImg = item.image || item.img || item.photo || "";
-          const safeImg = rawImg && /^https?:\/\//i.test(rawImg)
-            ? rawImg
-            : (rawImg ? `images/${rawImg.replace(/^\/+/, "")}` : localImages[idx % localImages.length]);
-
+          const fallback = fallbackPosts[idx % fallbackPosts.length];
           return {
             id: item.id || idx + 1,
-            title: item.title || item.post_title || "Untitled Post",
-            author: item.author || item.posted_by || "Team Member",
-            date: item.date || item.publish_date || "Recent",
-            views: Number(item.views || item.likes || (idx + 1) * 50),
-            image: safeImg,
-            summary: item.summary || item.content || item.body || ""
+            title: item.title || item.post_title || fallback.title,
+            date: item.date || item.publish_date || fallback.date,
+            views: Number(item.views || item.likes || fallback.views),
+            image: localImages[idx % localImages.length],
+            summary: item.summary || item.content || item.body || fallback.summary
           };
         });
       }
@@ -212,34 +222,6 @@
       function setActiveLink($link) {
         $("#menu-nav .nav-link").removeClass("active");
         $link.addClass("active");
-      }
-
-      function buildCardHeader(post) {
-        return `
-          <div class="card-header bg-white text-center py-3">
-            <h3 class="h4 font-weight-normal mb-0">${escapeHTML(post.title)}</h3>
-          </div>
-        `;
-      }
-
-      function buildCardBody(post) {
-        return `
-          <div class="card-body p-0">
-            <img
-              src="${escapeHTML(post.image)}"
-              alt="${escapeHTML(post.title)}"
-              class="post-featured-img w-100"
-              onerror="this.src='images/mini-blog-logo.png';"
-            />
-            <div class="p-3 p-md-4">
-              <p class="card-text text-secondary mb-3">${escapeHTML(post.summary)}</p>
-              <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted border-top pt-2">
-                <span><i class="far fa-user mr-1"></i>${escapeHTML(post.author)} &bull; ${escapeHTML(post.date)}</span>
-                <span><i class="far fa-eye mr-1"></i>${escapeHTML(post.views)} views</span>
-              </div>
-            </div>
-          </div>
-        `;
       }
 
       function renderPostTemplate(posts) {
@@ -254,8 +236,31 @@
         const html = posts.map(function (post) {
           return `
             <article class="card lesson-post-card mb-4" id="post-${escapeHTML(post.id)}">
-              ${buildCardHeader(post)}
-              ${buildCardBody(post)}
+              <div class="card-header bg-white text-center py-3">
+                <h2 class="h4 font-weight-normal mb-0">${escapeHTML(post.title)}</h2>
+              </div>
+
+              <div class="card-body p-0">
+                <img
+                  src="${escapeHTML(post.image)}"
+                  alt="${escapeHTML(post.title)}"
+                  class="post-featured-img w-100"
+                  onerror="this.src='images/mini-blog-logo.png';"
+                />
+
+                <div class="px-4 pt-3 pb-2 text-center">
+                  <p class="post-description mb-0">${escapeHTML(post.summary)}</p>
+                </div>
+
+                <div class="post-meta-bar d-flex justify-content-between align-items-center px-4 py-3">
+                  <div class="post-actions d-flex align-items-center" aria-hidden="true">
+                    <span class="action-btn mr-4"><i class="far fa-heart"></i></span>
+                    <span class="action-btn mr-4"><i class="far fa-comment"></i></span>
+                    <span class="action-btn"><i class="fas fa-retweet"></i></span>
+                  </div>
+                  <div class="post-date text-muted">${escapeHTML(post.date)}</div>
+                </div>
+              </div>
             </article>
           `;
         }).join("");
@@ -299,12 +304,12 @@
           .done(function (data) {
             const normalized = normalizePosts(data);
             allPostsCache = normalized.length ? normalized : fallbackPosts;
-            $("#feed-status").text(normalized.length ? "Live feed" : "Local sample posts");
+            $("#feed-status").text(normalized.length ? "Live feed" : "Local posts");
             renderPostTemplate(applyFilter(allPostsCache, currentFilter));
           })
           .fail(function () {
             allPostsCache = fallbackPosts;
-            $("#feed-status").text("Local sample posts");
+            $("#feed-status").text("Local posts");
             renderPostTemplate(applyFilter(allPostsCache, currentFilter));
           });
       }
@@ -314,27 +319,6 @@
         const $link = $(this);
         setActiveLink($link);
         fetchPosts($link.data("filter"));
-      });
-
-      // 10 image buttons below the posts
-      $("#image-buttons").on("click", ".img-btn", function () {
-        const $btn = $(this);
-        const src = $btn.data("src");
-        const label = $btn.data("label");
-
-        $("#image-buttons .img-btn").removeClass("active btn-dark").addClass("btn-outline-dark");
-        $btn.removeClass("btn-outline-dark").addClass("active btn-dark");
-
-        $("#image-preview-img").attr("src", src).attr("alt", label);
-        $("#image-preview-label").text("Selected: " + label);
-        $("#image-preview-card").slideDown(150);
-        $("#clear-preview-btn").show();
-      });
-
-      $("#clear-preview-btn").on("click", function () {
-        $("#image-preview-card").slideUp(150);
-        $("#image-buttons .img-btn").removeClass("active btn-dark").addClass("btn-outline-dark");
-        $(this).hide();
       });
 
       fetchPosts("all");
