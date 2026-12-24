@@ -61,7 +61,29 @@ body {
 }
 
 .post-featured-img {
-  max-height: 460px;
+  height: 420px;
   object-fit: cover;
   display: block;
+}
+
+.post-description {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+.post-meta-bar {
+  border-top: 1px solid #f3f4f6;
+}
+
+.action-btn {
+  color: #1d9bf0;
+  font-size: 1.25rem;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.post-date {
+  font-size: 0.95rem;
 }
