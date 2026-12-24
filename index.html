@@ -3,215 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini Blog App</title>
+  <title>Mini Blog</title>
 
   <link rel="stylesheet" href="css/bootstrap.min.css" />
   <link rel="stylesheet" href="css/custom.css" />
-
-  <!-- Font Awesome CDN (works immediately with internet) -->
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   />
-  <!-- If you add a local fontawesome/ folder at the root, uncomment below: -->
-  <!-- <link rel="stylesheet" href="fontawesome/css/all.min.css" /> -->
 </head>
 <body>
-  <header class="sticky-top shadow-sm">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-      <div class="container">
-        <a class="navbar-brand font-weight-bold d-flex align-items-center" href="#top" id="brand-link">
-          <img
-            src="images/mini-blog-logo.png"
-            alt="Mini Blog Logo"
-            width="30"
-            height="30"
-            class="mr-2 rounded"
-          />
-          Mini Blog
-        </a>
+  <header class="site-header border-bottom bg-white sticky-top">
+    <div class="container text-center py-3">
+      <a href="#top" class="brand-logo d-inline-block mb-2">
+        <img src="images/mini-blog-logo.png" alt="Mini Blog" class="brand-logo-img" />
+      </a>
 
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-toggle="collapse"
-          data-target="#blogNavbar"
-          aria-controls="blogNavbar"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="blogNavbar">
-          <ul class="navbar-nav ml-auto" id="menu-nav">
-            <li class="nav-item">
-              <a class="nav-link active" href="#" data-filter="all" id="get-all">
-                <i class="fas fa-layer-group mr-1"></i>Get All
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#" data-filter="latest" id="get-latest">
-                <i class="fas fa-clock mr-1"></i>Latest
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#" data-filter="popular" id="get-popular">
-                <i class="fas fa-fire mr-1"></i>Popular
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+      <nav aria-label="Blog filters">
+        <ul class="nav justify-content-center lesson-nav" id="menu-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-filter="latest" id="get-latest">Latest</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="#" data-filter="all" id="get-all">All</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-filter="popular" id="get-popular">Popular</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <section class="blog-hero py-5 mb-4" id="top">
-    <div class="container text-center">
-      <img
-        src="images/mini-blog-logo.png"
-        alt="Mini Blog Logo"
-        width="72"
-        height="72"
-        class="mb-3 rounded shadow-sm"
-      />
-      <h1 class="display-4 font-weight-bold mb-2">Developer Mini Blog</h1>
-      <p class="lead text-muted mx-auto mb-0" style="max-width: 640px;">
-        Notes, tutorials, and quick stories from our team. Switch between All, Latest, and Popular posts.
+  <section class="lesson-hero text-center py-4 mb-3" id="top">
+    <div class="container">
+      <h1 class="lesson-title mb-2">Is it Beautiful?</h1>
+      <p class="lesson-subtitle mb-0">
+        All the latest <em>Tech</em>, <em>Design</em> and <em>Development</em> news from around the world.
       </p>
     </div>
   </section>
 
-  <section class="container mb-5" id="team-section">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h2 class="h5 font-weight-bold mb-0">
-        <i class="fas fa-users text-primary mr-2"></i>Meet the Team
-      </h2>
-      <span class="text-muted small">Contributors</span>
-    </div>
-
-    <div class="row" id="team-container">
-      <div class="col-6 col-md-4 col-lg-2 mb-3">
-        <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <div class="avatar-wrap mx-auto mb-2">
-            <img src="images/andile.jpg" alt="Andile" class="team-avatar" onload="this.classList.add('is-loaded');" />
-            <div class="team-avatar-fallback">AN</div>
-          </div>
-          <h6 class="font-weight-bold mb-0">Andile</h6>
-          <small class="text-muted">Writer</small>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-4 col-lg-2 mb-3">
-        <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <div class="avatar-wrap mx-auto mb-2">
-            <img src="images/bob.jpg" alt="Bob" class="team-avatar" onload="this.classList.add('is-loaded');" />
-            <div class="team-avatar-fallback">BO</div>
-          </div>
-          <h6 class="font-weight-bold mb-0">Bob</h6>
-          <small class="text-muted">Developer</small>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-4 col-lg-2 mb-3">
-        <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <div class="avatar-wrap mx-auto mb-2">
-            <img src="images/dave.jpg" alt="Dave" class="team-avatar" onload="this.classList.add('is-loaded');" />
-            <div class="team-avatar-fallback">DA</div>
-          </div>
-          <h6 class="font-weight-bold mb-0">Dave</h6>
-          <small class="text-muted">Designer</small>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-4 col-lg-2 mb-3">
-        <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <div class="avatar-wrap mx-auto mb-2">
-            <img src="images/jane.jpg" alt="Jane" class="team-avatar" onload="this.classList.add('is-loaded');" />
-            <div class="team-avatar-fallback">JA</div>
-          </div>
-          <h6 class="font-weight-bold mb-0">Jane</h6>
-          <small class="text-muted">Editor</small>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-4 col-lg-2 mb-3">
-        <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <div class="avatar-wrap mx-auto mb-2">
-            <img src="images/john.jpg" alt="John" class="team-avatar" onload="this.classList.add('is-loaded');" />
-            <div class="team-avatar-fallback">JO</div>
-          </div>
-          <h6 class="font-weight-bold mb-0">John</h6>
-          <small class="text-muted">Author</small>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-4 col-lg-2 mb-3">
-        <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <div class="avatar-wrap mx-auto mb-2">
-            <img src="images/lee.jpg" alt="Lee" class="team-avatar" onload="this.classList.add('is-loaded');" />
-            <div class="team-avatar-fallback">LE</div>
-          </div>
-          <h6 class="font-weight-bold mb-0">Lee</h6>
-          <small class="text-muted">Developer</small>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-4 col-lg-2 mb-3">
-        <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <div class="avatar-wrap mx-auto mb-2">
-            <img src="images/lungi.jpg" alt="Lungi" class="team-avatar" onload="this.classList.add('is-loaded');" />
-            <div class="team-avatar-fallback">LU</div>
-          </div>
-          <h6 class="font-weight-bold mb-0">Lungi</h6>
-          <small class="text-muted">Writer</small>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-4 col-lg-2 mb-3">
-        <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <div class="avatar-wrap mx-auto mb-2">
-            <img src="images/sally.jpg" alt="Sally" class="team-avatar" onload="this.classList.add('is-loaded');" />
-            <div class="team-avatar-fallback">SA</div>
-          </div>
-          <h6 class="font-weight-bold mb-0">Sally</h6>
-          <small class="text-muted">Designer</small>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-4 col-lg-2 mb-3">
-        <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <div class="avatar-wrap mx-auto mb-2">
-            <img src="images/thandi.jpg" alt="Thandi" class="team-avatar" onload="this.classList.add('is-loaded');" />
-            <div class="team-avatar-fallback">TH</div>
-          </div>
-          <h6 class="font-weight-bold mb-0">Thandi</h6>
-          <small class="text-muted">Editor</small>
-        </div>
+  <section class="team-strip mb-4" aria-label="Team members">
+    <div class="container">
+      <div class="team-row d-flex justify-content-center align-items-center" id="team-container">
+        <img src="images/thandi.jpg" alt="Thandi" class="team-avatar-sm" />
+        <img src="images/john.jpg" alt="John" class="team-avatar-sm" />
+        <img src="images/sally.jpg" alt="Sally" class="team-avatar-sm" />
+        <img src="images/andile.jpg" alt="Andile" class="team-avatar-sm" />
+        <img src="images/bob.jpg" alt="Bob" class="team-avatar-sm" />
+        <img src="images/dave.jpg" alt="Dave" class="team-avatar-sm" />
+        <img src="images/jane.jpg" alt="Jane" class="team-avatar-sm" />
+        <img src="images/lee.jpg" alt="Lee" class="team-avatar-sm" />
+        <img src="images/lungi.jpg" alt="Lungi" class="team-avatar-sm" />
       </div>
     </div>
   </section>
 
-  <main class="container mb-5" id="main-content">
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-      <div>
-        <h2 class="h5 font-weight-bold mb-0" id="feed-title">
-          <i class="fas fa-newspaper text-primary mr-2"></i>All Posts
-        </h2>
-        <small class="text-muted" id="feed-status">Loading posts...</small>
-      </div>
-      <span class="badge badge-primary badge-pill px-3 py-2" id="post-count">0 posts</span>
+  <main class="container mb-4" id="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-3 small text-muted">
+      <span id="feed-status">Loading posts...</span>
+      <span id="post-count">0 posts</span>
     </div>
 
-    <div class="row" id="posts-container"></div>
+    <div id="posts-container"></div>
+
+    <!-- 10 Image Buttons Below Posts -->
+    <section class="image-buttons-panel mt-4 pt-3 border-top" id="image-buttons-section">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+        <h2 class="h6 font-weight-bold mb-1">
+          <i class="fas fa-images mr-1"></i>Media Gallery (10 Images)
+        </h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="clear-preview-btn" style="display:none;">
+          Clear Preview
+        </button>
+      </div>
+
+      <div class="d-flex flex-wrap mb-3" id="image-buttons">
+        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/mini-blog-logo.png" data-label="mini-blog-logo.png">1. Logo</button>
+        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/andile.jpg" data-label="andile.jpg">2. Andile</button>
+        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/bob.jpg" data-label="bob.jpg">3. Bob</button>
+        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/dave.jpg" data-label="dave.jpg">4. Dave</button>
+        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/jane.jpg" data-label="jane.jpg">5. Jane</button>
+        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/john.jpg" data-label="john.jpg">6. John</button>
+        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/lee.jpg" data-label="lee.jpg">7. Lee</button>
+        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/lungi.jpg" data-label="lungi.jpg">8. Lungi</button>
+        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/sally.jpg" data-label="sally.jpg">9. Sally</button>
+        <button type="button" class="btn btn-sm btn-outline-dark mr-2 mb-2 img-btn" data-src="images/thandi.jpg" data-label="thandi.jpg">10. Thandi</button>
+      </div>
+
+      <div class="card border shadow-sm p-3 text-center" id="image-preview-card" style="display:none;">
+        <img src="" alt="Selected preview" id="image-preview-img" class="img-fluid mx-auto rounded mb-2" style="max-height: 320px; object-fit: contain;" />
+        <div class="small text-muted" id="image-preview-label"></div>
+      </div>
+    </section>
   </main>
 
-  <footer class="py-4 text-center text-muted small">
-    <div class="container">
-      &copy; 2026 Mini Blog App
-    </div>
+  <footer class="py-4 text-center text-muted small border-top bg-white">
+    <div class="container">&copy; 2026 Mini Blog</div>
   </footer>
 
   <script src="js/jquery-3.4.1.min.js"></script>
@@ -225,40 +116,40 @@
 
       const fallbackPosts = [
         {
-          id: "101",
-          title: "Getting Started with Bootstrap Grids",
-          author: "Andile",
-          date: "2026-12-20",
-          views: 240,
-          category: "latest",
-          summary: "Responsive layouts become much easier once you combine rows, columns, and utility spacing classes."
-        },
-        {
-          id: "102",
-          title: "Why jQuery Event Delegation Matters",
-          author: "Jane",
-          date: "2026-12-18",
-          views: 512,
-          category: "popular",
-          summary: "Attaching listeners to a parent container keeps dynamic UI updates clean and predictable."
-        },
-        {
-          id: "103",
-          title: "Structuring Local Assets Cleanly",
-          author: "John",
-          date: "2026-12-15",
-          views: 389,
-          category: "popular",
-          summary: "Keeping css, images, and js separated makes debugging paths straightforward."
-        },
-        {
-          id: "104",
-          title: "Active Navigation States in Single-Page Feeds",
+          id: "1",
+          title: "Sunt Aut Facere",
           author: "Thandi",
           date: "2026-12-23",
-          views: 195,
-          category: "latest",
-          summary: "Always clear previous active classes before highlighting the clicked menu item."
+          views: 640,
+          image: "images/thandi.jpg",
+          summary: "Architectural light, clean typography, and balanced grids keep editorial layouts readable."
+        },
+        {
+          id: "2",
+          title: "Qui Est Esse",
+          author: "John",
+          date: "2026-12-21",
+          views: 490,
+          image: "images/john.jpg",
+          summary: "Practical notes on structuring responsive components without overcomplicating stylesheets."
+        },
+        {
+          id: "3",
+          title: "Ea Molestias Quasi",
+          author: "Sally",
+          date: "2026-12-19",
+          views: 530,
+          image: "images/sally.jpg",
+          summary: "Design systems work best when spacing, borders, and active states stay consistent."
+        },
+        {
+          id: "4",
+          title: "Eum Et Est Occaecati",
+          author: "Andile",
+          date: "2026-12-17",
+          views: 310,
+          image: "images/andile.jpg",
+          summary: "Fallback handlers prevent broken feeds when an external API times out or changes schema."
         }
       ];
 
@@ -283,13 +174,31 @@
           ? parsed
           : (parsed && Array.isArray(parsed.posts) ? parsed.posts : []);
 
+        const localImages = [
+          "images/andile.jpg",
+          "images/bob.jpg",
+          "images/dave.jpg",
+          "images/jane.jpg",
+          "images/john.jpg",
+          "images/lee.jpg",
+          "images/lungi.jpg",
+          "images/sally.jpg",
+          "images/thandi.jpg"
+        ];
+
         return list.map(function (item, idx) {
+          const rawImg = item.image || item.img || item.photo || "";
+          const safeImg = rawImg && /^https?:\/\//i.test(rawImg)
+            ? rawImg
+            : (rawImg ? `images/${rawImg.replace(/^\/+/, "")}` : localImages[idx % localImages.length]);
+
           return {
             id: item.id || idx + 1,
             title: item.title || item.post_title || "Untitled Post",
             author: item.author || item.posted_by || "Team Member",
             date: item.date || item.publish_date || "Recent",
-            views: Number(item.views || item.likes || (idx + 1) * 45),
+            views: Number(item.views || item.likes || (idx + 1) * 50),
+            image: safeImg,
             summary: item.summary || item.content || item.body || ""
           };
         });
@@ -302,27 +211,27 @@
 
       function buildCardHeader(post) {
         return `
-          <div class="card-header post-card-header d-flex justify-content-between align-items-center">
-            <span class="badge badge-light text-primary font-weight-bold">
-              <i class="fas fa-user mr-1"></i>${escapeHTML(post.author)}
-            </span>
-            <small class="text-muted">
-              <i class="far fa-calendar-alt mr-1"></i>${escapeHTML(post.date)}
-            </small>
+          <div class="card-header bg-white text-center py-3">
+            <h3 class="h4 font-weight-normal mb-0">${escapeHTML(post.title)}</h3>
           </div>
         `;
       }
 
       function buildCardBody(post) {
         return `
-          <div class="card-body post-card-body d-flex flex-column">
-            <h5 class="card-title post-title font-weight-bold">${escapeHTML(post.title)}</h5>
-            <p class="card-text post-excerpt flex-grow-1">${escapeHTML(post.summary)}</p>
-            <div class="post-meta d-flex justify-content-between align-items-center pt-2 mt-2 border-top">
-              <span><i class="fas fa-eye mr-1 text-muted"></i>${escapeHTML(post.views)} views</span>
-              <a href="#post-${escapeHTML(post.id)}" class="btn btn-sm btn-outline-primary read-more-btn">
-                Read more <i class="fas fa-arrow-right ml-1"></i>
-              </a>
+          <div class="card-body p-0">
+            <img
+              src="${escapeHTML(post.image)}"
+              alt="${escapeHTML(post.title)}"
+              class="post-featured-img w-100"
+              onerror="this.src='images/mini-blog-logo.png';"
+            />
+            <div class="p-3 p-md-4">
+              <p class="card-text text-secondary mb-3">${escapeHTML(post.summary)}</p>
+              <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted border-top pt-2">
+                <span><i class="far fa-user mr-1"></i>${escapeHTML(post.author)} &bull; ${escapeHTML(post.date)}</span>
+                <span><i class="far fa-eye mr-1"></i>${escapeHTML(post.views)} views</span>
+              </div>
             </div>
           </div>
         `;
@@ -333,24 +242,16 @@
         $("#post-count").text(posts.length + (posts.length === 1 ? " post" : " posts"));
 
         if (!posts.length) {
-          $container.html(`
-            <div class="col-12">
-              <div class="alert alert-info text-center mb-0">
-                <i class="fas fa-info-circle mr-1"></i>No posts found for this filter.
-              </div>
-            </div>
-          `);
+          $container.html(`<div class="alert alert-light border text-center">No posts found.</div>`);
           return;
         }
 
         const html = posts.map(function (post) {
           return `
-            <div class="col-md-6 mb-4">
-              <article class="card post-card h-100" id="post-${escapeHTML(post.id)}">
-                ${buildCardHeader(post)}
-                ${buildCardBody(post)}
-              </article>
-            </div>
+            <article class="card lesson-post-card mb-4" id="post-${escapeHTML(post.id)}">
+              ${buildCardHeader(post)}
+              ${buildCardBody(post)}
+            </article>
           `;
         }).join("");
 
@@ -371,31 +272,11 @@
         return posts;
       }
 
-      function renderFromCache(statusText) {
-        try {
-          const filtered = applyFilter(allPostsCache, currentFilter);
-          $("#feed-status").text(statusText);
-          renderPostTemplate(filtered);
-        } catch (err) {
-          allPostsCache = fallbackPosts;
-          $("#feed-status").text("Showing local sample posts");
-          renderPostTemplate(applyFilter(allPostsCache, currentFilter));
-        }
-      }
-
       function fetchPosts(filter) {
         currentFilter = filter || "all";
-
-        const titles = {
-          all: "All Posts",
-          latest: "Latest Posts",
-          popular: "Popular Posts"
-        };
-        $("#feed-title").html(`<i class="fas fa-newspaper text-primary mr-2"></i>${titles[currentFilter]}`);
-        $("#feed-status").text("Fetching posts...");
-
+        $("#feed-status").text("Loading posts...");
         $("#posts-container").html(`
-          <div class="col-12 text-center py-4 text-muted">
+          <div class="text-center py-4 text-muted">
             <i class="fas fa-spinner fa-spin fa-2x mb-2"></i>
             <p class="mb-0">Loading posts...</p>
           </div>
@@ -413,23 +294,42 @@
           .done(function (data) {
             const normalized = normalizePosts(data);
             allPostsCache = normalized.length ? normalized : fallbackPosts;
-            renderFromCache(normalized.length ? "Showing live feed" : "Showing local sample posts");
+            $("#feed-status").text(normalized.length ? "Live feed" : "Local sample posts");
+            renderPostTemplate(applyFilter(allPostsCache, currentFilter));
           })
           .fail(function () {
             allPostsCache = fallbackPosts;
-            renderFromCache("Showing local sample posts");
+            $("#feed-status").text("Local sample posts");
+            renderPostTemplate(applyFilter(allPostsCache, currentFilter));
           });
       }
 
       $("#menu-nav").on("click", ".nav-link", function (e) {
         e.preventDefault();
         const $link = $(this);
-        const filter = $link.data("filter");
-
         setActiveLink($link);
-        fetchPosts(filter);
+        fetchPosts($link.data("filter"));
+      });
 
-        $(".navbar-collapse").collapse("hide");
+      // 10 image buttons below the posts
+      $("#image-buttons").on("click", ".img-btn", function () {
+        const $btn = $(this);
+        const src = $btn.data("src");
+        const label = $btn.data("label");
+
+        $("#image-buttons .img-btn").removeClass("active btn-dark").addClass("btn-outline-dark");
+        $btn.removeClass("btn-outline-dark").addClass("active btn-dark");
+
+        $("#image-preview-img").attr("src", src).attr("alt", label);
+        $("#image-preview-label").text("Selected: " + label);
+        $("#image-preview-card").slideDown(150);
+        $("#clear-preview-btn").show();
+      });
+
+      $("#clear-preview-btn").on("click", function () {
+        $("#image-preview-card").slideUp(150);
+        $("#image-buttons .img-btn").removeClass("active btn-dark").addClass("btn-outline-dark");
+        $(this).hide();
       });
 
       fetchPosts("all");
