@@ -8,6 +8,12 @@
   <link rel="stylesheet" href="css/bootstrap.min.css" />
   <link rel="stylesheet" href="css/custom.css" />
   <link rel="stylesheet" href="fontawesome/css/all.min.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
 </head>
 <body>
   <header class="sticky-top shadow-sm">
@@ -72,13 +78,15 @@
     <div class="row" id="team-container">
       <div class="col-md-4 mb-3">
         <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <img
-            src="img/team-1.jpg"
-            alt="Thabo Mokoena"
-            class="team-avatar mx-auto mb-2"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="team-avatar-fallback mx-auto mb-2" style="display:none;">TM</div>
+          <div class="avatar-wrap mx-auto mb-2">
+            <img
+              src="img/team-1.jpg"
+              alt="Thabo Mokoena"
+              class="team-avatar"
+              onload="this.classList.add('is-loaded');"
+            />
+            <div class="team-avatar-fallback">TM</div>
+          </div>
           <h6 class="font-weight-bold mb-0">Thabo Mokoena</h6>
           <small class="text-muted">Frontend Lead</small>
         </div>
@@ -86,13 +94,15 @@
 
       <div class="col-md-4 mb-3">
         <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <img
-            src="img/team-2.jpg"
-            alt="Naledi Dlamini"
-            class="team-avatar mx-auto mb-2"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="team-avatar-fallback mx-auto mb-2" style="display:none;">ND</div>
+          <div class="avatar-wrap mx-auto mb-2">
+            <img
+              src="img/team-2.jpg"
+              alt="Naledi Dlamini"
+              class="team-avatar"
+              onload="this.classList.add('is-loaded');"
+            />
+            <div class="team-avatar-fallback">ND</div>
+          </div>
           <h6 class="font-weight-bold mb-0">Naledi Dlamini</h6>
           <small class="text-muted">API &amp; Data Engineer</small>
         </div>
@@ -100,13 +110,15 @@
 
       <div class="col-md-4 mb-3">
         <div class="card team-card border-0 shadow-sm h-100 text-center p-3">
-          <img
-            src="img/team-3.jpg"
-            alt="Sipho Nkosi"
-            class="team-avatar mx-auto mb-2"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="team-avatar-fallback mx-auto mb-2" style="display:none;">SN</div>
+          <div class="avatar-wrap mx-auto mb-2">
+            <img
+              src="img/team-3.jpg"
+              alt="Sipho Nkosi"
+              class="team-avatar"
+              onload="this.classList.add('is-loaded');"
+            />
+            <div class="team-avatar-fallback">SN</div>
+          </div>
           <h6 class="font-weight-bold mb-0">Sipho Nkosi</h6>
           <small class="text-muted">Technical Writer</small>
         </div>
@@ -186,8 +198,23 @@
         return $("<div>").text(String(str || "")).html();
       }
 
+      function parseResponse(raw) {
+        if (typeof raw === "string") {
+          try {
+            return JSON.parse(raw);
+          } catch (err) {
+            return null;
+          }
+        }
+        return raw;
+      }
+
       function normalizePosts(raw) {
-        const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.posts) ? raw.posts : []);
+        const parsed = parseResponse(raw);
+        const list = Array.isArray(parsed)
+          ? parsed
+          : (parsed && Array.isArray(parsed.posts) ? parsed.posts : []);
+
         return list.map(function (item, idx) {
           return {
             id: item.id || idx + 1,
@@ -276,6 +303,18 @@
         return posts;
       }
 
+      function renderFromCache(statusText) {
+        try {
+          const filtered = applyFilter(allPostsCache, currentFilter);
+          $("#feed-status").text(statusText);
+          renderPostTemplate(filtered);
+        } catch (err) {
+          allPostsCache = fallbackPosts;
+          $("#feed-status").text("Showing local sample posts");
+          renderPostTemplate(applyFilter(allPostsCache, currentFilter));
+        }
+      }
+
       function fetchPosts(filter) {
         currentFilter = filter || "all";
 
@@ -301,21 +340,16 @@
         $.ajax({
           url: endpoint,
           method: "GET",
-          dataType: "json",
           timeout: 4000
         })
           .done(function (data) {
             const normalized = normalizePosts(data);
             allPostsCache = normalized.length ? normalized : fallbackPosts;
-            const filtered = applyFilter(allPostsCache, currentFilter);
-            $("#feed-status").text("Showing live feed");
-            renderPostTemplate(filtered);
+            renderFromCache(normalized.length ? "Showing live feed" : "Showing local sample posts");
           })
           .fail(function () {
             allPostsCache = fallbackPosts;
-            const filtered = applyFilter(allPostsCache, currentFilter);
-            $("#feed-status").text("Showing local sample posts");
-            renderPostTemplate(filtered);
+            renderFromCache("Showing local sample posts");
           });
       }
 
