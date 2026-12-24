@@ -1,136 +1,67 @@
-:root {
-  --blog-primary: #0d6efd;
-  --blog-primary-dark: #084298;
-  --blog-bg: #f4f6f9;
-  --blog-surface: #ffffff;
-  --blog-text: #212529;
-  --blog-muted: #6c757d;
-  --blog-border: #e5e9f0;
-}
-
 body {
-  background-color: var(--blog-bg);
-  color: var(--blog-text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main {
-  flex: 1 0 auto;
-}
-
-.navbar {
-  background: linear-gradient(90deg, var(--blog-primary-dark), var(--blog-primary));
-}
-
-#menu-nav .nav-link {
-  border-radius: 0.375rem;
-  padding: 0.45rem 0.85rem;
-  margin-left: 0.25rem;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-#menu-nav .nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.14);
-}
-
-#menu-nav .nav-link.active {
   background-color: #ffffff;
-  color: var(--blog-primary-dark) !important;
+  color: #111827;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.brand-logo-img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+.lesson-nav .nav-link {
+  color: #4b5563;
+  font-size: 1rem;
+  padding: 0.35rem 0.9rem;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+
+.lesson-nav .nav-link:hover {
+  color: #111827;
+}
+
+.lesson-nav .nav-link.active {
+  color: #111827;
   font-weight: 600;
+  border-bottom-color: #111827;
 }
 
-.blog-hero {
-  background: linear-gradient(135deg, #e9f2ff 0%, #ffffff 70%);
-  border-bottom: 1px solid var(--blog-border);
+.lesson-title {
+  font-size: 2.35rem;
+  font-weight: 400;
+  color: #111827;
 }
 
-.team-card {
-  border-radius: 0.75rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.lesson-subtitle {
+  font-size: 1.05rem;
+  color: #374151;
 }
 
-.team-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0.75rem 1.5rem rgba(13, 110, 253, 0.08) !important;
+.team-row {
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  gap: 0.75rem;
 }
 
-.avatar-wrap {
-  position: relative;
-  width: 72px;
-  height: 72px;
-}
-
-.team-avatar,
-.team-avatar-fallback {
-  width: 72px;
-  height: 72px;
+.team-avatar-sm {
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
-  border: 3px solid rgba(13, 110, 253, 0.2);
-}
-
-.team-avatar {
-  display: none;
   object-fit: cover;
+  border: 2px solid #e5e7eb;
+  flex: 0 0 auto;
 }
 
-.team-avatar.is-loaded {
+.lesson-post-card {
+  border: 1px solid #d1d5db;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.post-featured-img {
+  max-height: 460px;
+  object-fit: cover;
   display: block;
-}
-
-.team-avatar.is-loaded + .team-avatar-fallback {
-  display: none;
-}
-
-.team-avatar-fallback {
-  display: flex;
-  background-color: var(--blog-primary);
-  color: #ffffff;
-  font-weight: 700;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-}
-
-.post-card {
-  border: 1px solid var(--blog-border);
-  border-top: 4px solid var(--blog-primary);
-  border-radius: 0.75rem;
-  background-color: var(--blog-surface);
-  box-shadow: 0 0.25rem 0.75rem rgba(15, 23, 42, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.post-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0.85rem 1.75rem rgba(15, 23, 42, 0.1);
-}
-
-.post-card-header {
-  background-color: #f8fafc;
-  border-bottom: 1px solid var(--blog-border);
-  border-top-left-radius: 0.75rem !important;
-  border-top-right-radius: 0.75rem !important;
-}
-
-.post-title {
-  color: var(--blog-text);
-  line-height: 1.35;
-}
-
-.post-excerpt {
-  color: #495057;
-  line-height: 1.6;
-}
-
-.post-meta {
-  font-size: 0.85rem;
-  color: var(--blog-muted);
-}
-
-footer {
-  background-color: var(--blog-surface);
-  border-top: 1px solid var(--blog-border);
 }
